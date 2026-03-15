@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSO Group International | Web, AI & Cloud Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- Professional Corporate Palette --- */
+        :root {
+            --primary-blue: #0056b3; /* Trustworthy Corporate Blue */
+            --dark-bg: #0f172a;     /* Deep Slate */
+            --light-bg: #f8fafc;    /* Clean White/Off-white */
+            --text-main: #333333;
+            --text-light: #64748b;
+            --accent-gold: #f59e0b; /* Innovation accent */
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica Neue', Arial, sans-serif; }
+
+        /* --- Navigation (Clean & Sticky) --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 500; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary-blue); }
+
+        .btn-contact {
+            padding: 12px 28px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        .btn-contact:hover { background: #004494; }
+
+        /* --- Hero Section (Global Vibe) --- */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1e293b 100%);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Abstract shapes for modern look */
+        .hero::after {
+            content: '';
+            position: absolute;
+            right: -10%;
+            top: 20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,86,179,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content { z-index: 1; max-width: 650px; }
+        .hero-tagline {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .hero h1 { font-size: 3.8rem; line-height: 1.1; margin-bottom: 25px; font-weight: 800; }
+        .hero p { font-size: 1.2rem; color: #94a3b8; margin-bottom: 40px; line-height: 1.7; }
+
+        .hero-buttons { display: flex; gap: 20px; }
+        .btn-primary {
+            padding: 15px 35px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-outline {
+            padding: 15px 35px;
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* --- Stats Strip --- */
+        .stats-bar {
+            background: var(--white);
+            padding: 40px 10%;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            transform: translateY(-50%);
+            border-radius: 8px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item { text-align: center; flex: 1; border-right: 1px solid #eee; }
+        .stat-item:last-child { border-right: none; }
+        .stat-number { font-size: 2.5rem; color: var(--primary-blue); font-weight: 800; }
+        .stat-label { font-size: 0.9rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
+
+        /* --- Services Section --- */
+        .services-section {
+            background: var(--light-bg);
+            padding: 100px 10%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 { font-size: 2.5rem; color: var(--dark-bg); margin-bottom: 15px; }
+        .section-header p { color: var(--text-light); max-width: 600px; margin: 0 auto; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+            border-top: 4px solid transparent;
+        }
+        .service-card:hover { transform: translateY(-10px); border-top-color: var(--primary-blue); }
+        
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: rgba(0,86,179,0.1);
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .service-card h3 { font-size: 1.3rem; margin-bottom: 15px; color: var(--dark-bg); }
+        .service-card p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 20px; }
+        .service-link { color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 5px; }
+
+        /* --- Project Management Section --- */
+        .pm-section {
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background: white;
+        }
+
+        .pm-content { flex: 1; }
+        .pm-image { flex: 1; background: #e2e8f0; height: 400px; border-radius: 8px; position: relative; overflow: hidden; }
+        
+        /* Using a placeholder style for image */
+        .pm-image::before {
+            content: 'Dashboard Preview';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark-bg);
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .pm-list { list-style: none; margin-top: 30px; }
+        .pm-list li { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; color: var(--text-main); }
+        .pm-list i { color: var(--primary-blue); }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 80px 10% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 { margin-bottom: 20px; font-size: 1.1rem; }
+        .footer-col p { color: #94a3b8; line-height: 1.6; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: white; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .pm-section { flex-direction: column; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .stats-bar { flex-direction: column; gap: 20px; transform: none; margin-top: -20px; }
+            .stat-item { border-right: none; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container">
+            <div class="logo-icon">I</div>
+            <span>INSO Group</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#pm">Methodology</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="#contact" class="btn-contact">Get a Quote</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-tagline">International Technology Solutions</div>
+            <h1>Engineering the Future of Digital Business</h1>
+            <p>INSO Group delivers enterprise-grade Web Development, AI Integration, and Cloud Architecture. We transform complex challenges into streamlined, managed solutions.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">Our Services</button>
+                <button class="btn-outline">View Case Studies</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">12+</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">250+</div>
+            <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">99%</div>
+            <div class="stat-label">Client Retention</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Global Support</div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="section-header">
+            <h2>Core Service Verticals</h2>
+            <p>Leveraging cutting-edge technology to drive efficiency, scalability, and growth for international enterprises.</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Web Design -->
+            <div class="service-card">
+                <div class="icon-box"><i class="fas fa-laptop-code"></i></div>
+                <h3>Web Development & Design</h3>
+                <p>Custom web platforms built for performance. From responsive corporate sites to complex web applications, we code for scalability.</p>
+                <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- AI Solutions -->
+            <div class="service-card">
+                <div class="icon-box"><i class="fas fa-brain"></i></div>
+                <h3>AI & Data Intelligence</h3>
+                <p>Integrate machine learning models and predictive analytics into your workflow. Automate processes and unlock business insights.</p>
+                <a href="#" class="service-link">Explore AI <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Cloud Solutions -->
+            <div class="service-card">
+                <div class="icon-box"><i class="fas fa-cloud-upload-alt"></i></div>
+                <h3>Cloud & DevOps</h3>
+                <p>Secure cloud migration and infrastructure management. AWS, Azure, and Google Cloud solutions tailored to your security needs.</p>
+                <a href="#" class="service-link">Cloud Services <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Management Section -->
+    <section class="pm-section" id="pm">
+        <div class="pm-content">
+            <div class="hero-tagline" style="color: var(--primary-blue);">Project Management</div>
+            <h2>Structured Delivery. Guaranteed Results.</h2>
+            <p style="color: var(--text-light); margin-top: 20px;">Our Project Management Office (PMO) ensures that your AI and Cloud initiatives are delivered on time and within budget. We utilize hybrid methodologies (Agile & Waterfall) to suit your business culture.</p>
+            
+            <ul class="pm-list">
+                <li><i class="fas fa-check-circle"></i> Dedicated Project Managers for every client</li>
+                <li><i class="fas fa-check-circle"></i> Transparent reporting & milestone tracking</li>
+                <li><i class="fas fa-check-circle"></i> Risk assessment & mitigation strategies</li>
+                <li><i class="fas fa-check-circle"></i> Cross-functional team coordination</li>
+            </ul>
+            <button class="btn-primary" style="margin-top: 30px;">Meet the Team</button>
+        </div>
+        <div class="pm-image">
+            <!-- Placeholder for dashboard graphic -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo-container" style="margin-bottom: 20px;">
+                    <div class="logo-icon">I</div>
+                    <span style="color: white;">INSO Group</span>
+                </div>
+                <p>A global technology partner specializing in Web, AI, and Cloud transformation projects.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Solutions</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">AI Integration</a></li>
+                    <li><a href="#">Cloud Migration</a></li>
+                    <li><a href="#">Consulting</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="#">contact@insogroup.com</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Instagram Group</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2023 INSO Group International. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
